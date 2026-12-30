@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- MIT license.
+- New extension ID, `pedrossdemelo.pr-walkthrough`. If you installed an earlier version, uninstall it first.
+
 ## 0.3.0
 
 - Rewritten in TypeScript.

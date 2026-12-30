@@ -34,7 +34,7 @@ export async function run(): Promise<void> {
   const check = (name: string, ok: unknown, detail?: unknown) => {
     results.push({ name, ok: Boolean(ok), ...(ok ? {} : { detail }) });
   };
-  const extension = vscode.extensions.getExtension<Api>('pedro-local.pr-walkthrough');
+  const extension = vscode.extensions.getExtension<Api>('pedrossdemelo.pr-walkthrough');
   if (!extension) throw new Error('the extension is not loaded');
   const api = await extension.activate();
   const lastHit = (): Hit | null => api.state().lastHit;

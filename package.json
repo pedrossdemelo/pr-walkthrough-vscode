@@ -32,9 +32,9 @@
   "bugs": {
     "url": "https://github.com/pedrossdemelo/pr-walkthrough-vscode/issues"
   },
-  "publisher": "pedro-local",
-  "version": "0.3.0",
-  "license": "UNLICENSED",
+  "publisher": "pedrossdemelo",
+  "version": "0.4.0",
+  "license": "MIT",
   "private": true,
   "engines": {
     "vscode": "^1.90.0"
@@ -50,7 +50,7 @@
     "build:test": "npx --yes esbuild@0.25 src/extension.ts test/suite.ts test/runner.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --outdir=dist --log-level=warning --entry-names=[name]",
     "test": "npm run build:test --silent && node dist/runner.js",
     "vscode:prepublish": "npm run build",
-    "package": "npx --yes @vscode/vsce package --skip-license -o pr-walkthrough.vsix",
+    "package": "npx --yes @vscode/vsce package -o pr-walkthrough.vsix",
     "build:demo": "npx --yes esbuild@0.25 demo/demo.ts --bundle --minify --target=es2022 --outdir=dist/site --log-level=warning && cp demo/index.html demo/style.css media/icon.svg media/preview.png media/demo.gif dist/site/"
   },
   "contributes": {

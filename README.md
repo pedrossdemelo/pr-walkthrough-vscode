@@ -19,7 +19,7 @@ The real diff is on the left, plain pseudo-code is on the right, and the two are
 
 ## Getting started
 
-1. **Install it.** Download the `.vsix` from the [latest release](https://github.com/pedrossdemelo/pr-walkthrough-vscode/releases/latest), then run **Extensions: Install from VSIX...** in VS Code.
+1. **Install it.** Press **Install** on the Marketplace page. Or download the `.vsix` from the [latest release](https://github.com/pedrossdemelo/pr-walkthrough-vscode/releases/latest), then run **Extensions: Install from VSIX...** in VS Code.
 2. **Get a walkthrough.** The extension shows walkthroughs, it doesn't write them. A script or an AI assistant makes a folder with a `walkthrough.json` and one `.pwpy` file per piece.
 3. **Open it.** Run **PR Walkthrough: Load walkthrough.json...**, then **PR Walkthrough: Start / resume**.
 
@@ -67,3 +67,7 @@ npm run package                  # builds pr-walkthrough.vsix
 npm run build:demo               # builds the demo page in dist/site
 npm test -- <walkthrough dir>    # macOS: runs in a separate VS Code window
 ```
+
+## License
+
+[MIT](https://github.com/pedrossdemelo/pr-walkthrough-vscode/blob/main/LICENSE)
