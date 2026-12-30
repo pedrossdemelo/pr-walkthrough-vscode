@@ -1,29 +1,64 @@
-<img src="https://raw.githubusercontent.com/pedrossdemelo/pr-walkthrough-vscode/main/media/icon.png" width="96" alt="">
+<p align="center"><img src="https://raw.githubusercontent.com/pedrossdemelo/pr-walkthrough-vscode/main/media/icon.png" width="128" alt=""></p>
 
-# PR Walkthrough
+<h1 align="center">PR Walkthrough</h1>
 
-Read a pull request one piece at a time inside VS Code. The real diff is on the left, plain
-pseudo-code is on the right, and the two are linked line by line.
+<p align="center">Understand a pull request one piece at a time.<br>
+The real diff is on the left, plain pseudo-code is on the right, and the two are linked line by line.</p>
 
-[![The demo page: a diff on the left, its explanation on the right, with one matching pair of lines highlighted](https://raw.githubusercontent.com/pedrossdemelo/pr-walkthrough-vscode/main/media/preview.png)](https://pedrossdemelo.github.io/pr-walkthrough-vscode/)
+<p align="center"><b><a href="https://pedrossdemelo.github.io/pr-walkthrough-vscode/">Try it in your browser</a></b> · <a href="https://github.com/pedrossdemelo/pr-walkthrough-vscode/releases/latest">Download</a></p>
 
-**[Try the interactive demo](https://pedrossdemelo.github.io/pr-walkthrough-vscode/)** (the picture shows the demo page, not VS Code)
+![Clicking lines of pseudo-code on the right highlights the matching real lines in the diff on the left](https://raw.githubusercontent.com/pedrossdemelo/pr-walkthrough-vscode/main/media/demo.gif)
 
-- Click a pseudo line and its real lines light up, or the other way round.
-- Move between pieces from the links at the top, the Explorer panel or the status bar.
-- Send a block to Claude Code with "Ask Claude about this block".
+## What you get
 
-The extension only shows a walkthrough. The walkthrough itself is a `walkthrough.json`
-plus one `.pwpy` file per piece, made by a separate Claude Code skill that is not in this
-repo. The format is in [`src/types.ts`](src/types.ts). The folder name must start with
-`pr-walkthrough`.
+- **Linked both ways.** Click the explanation to find the code, or the code to find the explanation.
+- **A start page first.** What the PR is for, and a tree of the files it touches, before any code.
+- **Short pieces.** One idea at a time, in the order that makes sense, not the order of the file list.
+- **One question per piece.** Guess first, then check your answer with Claude Code.
+- **Review comments in place.** Each comment sits next to the code it was about.
 
-## Install
+## Getting started
 
-Download the `.vsix` from the latest release, then run **Extensions: Install from VSIX...**
-in VS Code.
+1. **Install it.** Download the `.vsix` from the [latest release](https://github.com/pedrossdemelo/pr-walkthrough-vscode/releases/latest), then run **Extensions: Install from VSIX...** in VS Code.
+2. **Get a walkthrough.** The extension shows walkthroughs, it doesn't write them. A script or an AI assistant makes a folder with a `walkthrough.json` and one `.pwpy` file per piece.
+3. **Open it.** Run **PR Walkthrough: Load walkthrough.json...**, then **PR Walkthrough: Start / resume**.
 
-## Develop
+## Commands
+
+| Command | What it does |
+|---|---|
+| `PR Walkthrough: Start / resume` | Opens the walkthrough where you left it |
+| `PR Walkthrough: Next piece` / `Previous piece` | Moves one piece |
+| `PR Walkthrough: Go to piece…` | Lists every piece, with the ones you've read |
+| `PR Walkthrough: Load walkthrough.json…` | Picks another walkthrough |
+
+You can also move from the links at the top of each piece, the **PR Walkthrough** panel in the
+Explorer and the status bar.
+
+## The format
+
+`walkthrough.json` lists the files and the pieces. Each piece says which real lines every
+pseudo line stands for:
+
+```json
+{
+  "n": 1,
+  "title": "The discount rule",
+  "file": "01-discount-rule.pwpy",
+  "diff": "shop/price.py",
+  "refs": { "9": { "file": "shop/price.py", "first": 5, "last": 6 } }
+}
+```
+
+The full types are in [`src/types.ts`](https://github.com/pedrossdemelo/pr-walkthrough-vscode/blob/main/src/types.ts). The folder name must start with `pr-walkthrough`.
+
+## Privacy
+
+The extension makes no network requests. It reads the walkthrough folder, the repo it points to
+and `~/.pr-walkthrough/request.json`. "Ask Claude" selects a block and hands it to the Claude Code
+extension, only when you click it.
+
+## Development
 
 ```bash
 npm install
@@ -32,8 +67,3 @@ npm run package                  # builds pr-walkthrough.vsix
 npm run build:demo               # builds the demo page in dist/site
 npm test -- <walkthrough dir>    # macOS: runs in a separate VS Code window
 ```
-
-## Privacy
-
-It makes no network requests. It reads the walkthrough folder, the repo it points to and
-`~/.pr-walkthrough/request.json`, and writes only `.state.json` in the walkthrough folder.

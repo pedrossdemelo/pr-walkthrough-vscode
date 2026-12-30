@@ -1,10 +1,10 @@
 {
   "name": "pr-walkthrough",
-  "displayName": "PR Walkthrough",
-  "description": "Read a pull request one piece at a time: the real diff on the left, plain pseudo-code on the right, linked line by line.",
+  "displayName": "PR Walkthrough: guided pull request reading",
+  "description": "Understand a pull request one piece at a time: the real diff on the left, plain pseudo-code on the right, linked line by line.",
   "icon": "media/icon.png",
   "galleryBanner": {
-    "color": "#16202E",
+    "color": "#1230A8",
     "theme": "dark"
   },
   "categories": [
@@ -51,7 +51,7 @@
     "test": "npm run build:test --silent && node dist/runner.js",
     "vscode:prepublish": "npm run build",
     "package": "npx --yes @vscode/vsce package --skip-license -o pr-walkthrough.vsix",
-    "build:demo": "npx --yes esbuild@0.25 demo/demo.ts --bundle --minify --target=es2022 --outdir=dist/site --log-level=warning && cp demo/index.html demo/style.css media/icon.svg media/preview.png dist/site/"
+    "build:demo": "npx --yes esbuild@0.25 demo/demo.ts --bundle --minify --target=es2022 --outdir=dist/site --log-level=warning && cp demo/index.html demo/style.css media/icon.svg media/preview.png media/demo.gif dist/site/"
   },
   "contributes": {
     "commands": [

@@ -4,6 +4,7 @@ test/**
 demo/**
 media/icon.svg
 media/preview.png
+media/demo.gif
 .github/**
 dist/suite.js
 dist/runner.js

@@ -3,62 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PR Walkthrough: read a pull request one piece at a time</title>
-<meta name="description" content="A VS Code extension that shows the real diff next to plain pseudo-code, linked line by line. Try it in the browser.">
+<title>PR Walkthrough for VS Code</title>
+<meta name="description" content="Understand a pull request one piece at a time: the real diff next to plain pseudo-code, linked line by line. Try it in the browser.">
 <meta property="og:title" content="PR Walkthrough for VS Code">
-<meta property="og:description" content="The real diff next to plain pseudo-code, linked line by line.">
+<meta property="og:description" content="Understand a pull request one piece at a time.">
 <meta property="og:image" content="https://pedrossdemelo.github.io/pr-walkthrough-vscode/preview.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <img src="icon.svg" alt="" width="56" height="56">
-  <div>
-    <h1>PR Walkthrough</h1>
-    <p>Read a pull request one piece at a time: the real diff on the left, what it means on the right.</p>
+<div class="hero">
+  <nav aria-label="Site">
+    <img src="icon.svg" alt="" width="40" height="40"><b>PR Walkthrough</b>
+    <a href="https://github.com/pedrossdemelo/pr-walkthrough-vscode">Source</a>
+  </nav>
+  <header>
+    <h1>Understand a pull request, one piece at a time</h1>
+    <p>Click a line below. The real code and its plain-words version light up together.</p>
+    <a class="get" href="https://github.com/pedrossdemelo/pr-walkthrough-vscode/releases/latest">Download for VS Code</a>
+  </header>
+</div>
+
+<section class="stage" aria-label="Interactive demo">
+  <div class="window">
+    <div id="pieces" role="group" aria-label="Pieces"></div>
+    <div id="panes">
+      <div class="pane"><h2 id="file"></h2><div id="real" class="code"></div></div>
+      <div class="pane"><h2>In plain words</h2><p id="why"></p><div id="pseudo" class="code"></div></div>
+      <svg id="ribbon" aria-hidden="true"><path></path></svg>
+    </div>
+    <div class="turn"><p id="question"></p><div id="answers"></div><p id="verdict" role="status"></p></div>
   </div>
-  <a class="get" href="https://github.com/pedrossdemelo/pr-walkthrough-vscode/releases/latest">Download for VS Code</a>
-</header>
+  <p class="note">A made-up shop, for the demo. In VS Code you answer in Claude Code, in your own words.</p>
+</section>
 
-<main>
-  <p class="hint">Click a line on either side. Its match on the other side lights up.</p>
-  <section class="window" aria-label="Interactive demo">
-    <nav id="pieces" aria-label="Pieces"></nav>
-    <div class="panes">
-      <div class="pane">
-        <h2 id="file"></h2>
-        <div id="real" class="code"></div>
-      </div>
-      <div class="pane">
-        <h2>In plain words</h2>
-        <p id="why"></p>
-        <div id="pseudo" class="code"></div>
-        <p id="question"></p>
-      </div>
-    </div>
-  </section>
+<section class="editor">
+  <div>
+    <h2>The same thing, inside your editor</h2>
+    <p>Your real files and your real diff on the left, the explanation on the right.</p>
+  </div>
+  <picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="preview.png">
+  <img src="demo.gif" width="1400" height="700" alt="PR Walkthrough in VS Code: clicking lines of pseudo-code on the right highlights the matching real lines in the diff on the left, across three pieces.">
+  </picture>
+  <ul>
+    <li><b>Linked both ways.</b> Click the explanation to find the code, or the code to find the explanation.</li>
+    <li><b>A start page first.</b> What the PR is for, and a tree of the files it touches, before any code.</li>
+    <li><b>One question per piece.</b> Guess first, then check your answer with Claude.</li>
+    <li><b>Review comments in place.</b> Each comment sits next to the code it was about.</li>
+  </ul>
+</section>
 
-  <section class="notes">
-    <div>
-      <h2>Install</h2>
-      <ol>
-        <li>Download the <code>.vsix</code> file from the latest release.</li>
-        <li>In VS Code, run <b>Extensions: Install from VSIX...</b></li>
-        <li>Open a walkthrough folder and run <b>PR Walkthrough: Load walkthrough.json...</b></li>
-      </ol>
-    </div>
-    <div>
-      <h2>Where walkthroughs come from</h2>
-      <p>The extension shows walkthroughs, it doesn't write them. A script or an AI assistant makes a <code>walkthrough.json</code> and one short file per piece. The format is <a href="https://github.com/pedrossdemelo/pr-walkthrough-vscode/blob/main/src/types.ts">documented in the source</a>.</p>
-    </div>
-    <div>
-      <h2>Private by design</h2>
-      <p>The extension makes no network requests. It reads local files, and blocks you send to Claude Code go through that extension, only when you click.</p>
-    </div>
-  </section>
-</main>
-<footer><a href="https://github.com/pedrossdemelo/pr-walkthrough-vscode">Source on GitHub</a></footer>
+<section class="start">
+  <h2>Get started</h2>
+  <ol>
+    <li><b>Install it.</b> Download the <code>.vsix</code>, then run <b>Extensions: Install from VSIX...</b> in VS Code.</li>
+    <li><b>Get a walkthrough.</b> A script or an AI assistant writes a <code>walkthrough.json</code> and one short file per piece. The <a href="https://github.com/pedrossdemelo/pr-walkthrough-vscode/blob/main/src/types.ts">format</a> is small.</li>
+    <li><b>Open it.</b> Run <b>PR Walkthrough: Load walkthrough.json...</b>, then <b>PR Walkthrough: Start / resume</b>.</li>
+  </ol>
+  <p>The extension makes no network requests. It only reads local files.</p>
+</section>
+<footer><a href="https://github.com/pedrossdemelo/pr-walkthrough-vscode">GitHub</a><a href="https://github.com/pedrossdemelo/pr-walkthrough-vscode/issues">Report a problem</a></footer>
 <script src="demo.js" defer></script>
 </body>
 </html>
