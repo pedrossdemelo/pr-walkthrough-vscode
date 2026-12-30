@@ -1,0 +1,95 @@
+{
+  "name": "pr-walkthrough",
+  "displayName": "PR Walkthrough (local)",
+  "description": "Guided PR tour: real diff on the left, pseudo-Python on the right, linked line by line.",
+  "publisher": "pedro-local",
+  "version": "0.2.0",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onUri"
+  ],
+  "scripts": {
+    "test": "node test/runner.js"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "prWalkthrough.resume",
+        "title": "Start / resume",
+        "category": "PR Walkthrough",
+        "icon": "$(play)"
+      },
+      {
+        "command": "prWalkthrough.pick",
+        "title": "Go to piece…",
+        "category": "PR Walkthrough",
+        "icon": "$(list-unordered)"
+      },
+      {
+        "command": "prWalkthrough.next",
+        "title": "Next piece",
+        "category": "PR Walkthrough",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "prWalkthrough.previous",
+        "title": "Previous piece",
+        "category": "PR Walkthrough",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "prWalkthrough.load",
+        "title": "Load walkthrough.json…",
+        "category": "PR Walkthrough"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "prWalkthrough.pieces",
+          "name": "PR Walkthrough",
+          "when": "prWalkthrough.loaded"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "prWalkthrough.previous",
+          "when": "view == prWalkthrough.pieces",
+          "group": "navigation@1"
+        },
+        {
+          "command": "prWalkthrough.next",
+          "when": "view == prWalkthrough.pieces",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "pr-walkthrough-python",
+        "aliases": [
+          "Pseudo-Python (PR walkthrough)"
+        ],
+        "extensions": [
+          ".pwpy"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "pr-walkthrough-python",
+        "scopeName": "source.pr-walkthrough-python",
+        "path": "./syntaxes/pseudo-python.tmLanguage.json"
+      }
+    ]
+  }
+}

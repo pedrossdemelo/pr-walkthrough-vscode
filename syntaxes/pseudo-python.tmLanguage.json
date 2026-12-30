@@ -1,0 +1,4 @@
+{
+  "scopeName": "source.pr-walkthrough-python",
+  "patterns": [{ "include": "source.python" }]
+}
