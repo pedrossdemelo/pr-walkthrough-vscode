@@ -1,7 +1,13 @@
+<img src="https://raw.githubusercontent.com/pedrossdemelo/pr-walkthrough-vscode/main/media/icon.png" width="96" alt="">
+
 # PR Walkthrough
 
-A guided tour of a pull request inside VS Code. The real diff is on the left, a short
-pseudo-Python version of each piece is on the right, and the two are linked line by line.
+Read a pull request one piece at a time inside VS Code. The real diff is on the left, plain
+pseudo-code is on the right, and the two are linked line by line.
+
+[![The demo page: a diff on the left, its explanation on the right, with one matching pair of lines highlighted](https://raw.githubusercontent.com/pedrossdemelo/pr-walkthrough-vscode/main/media/preview.png)](https://pedrossdemelo.github.io/pr-walkthrough-vscode/)
+
+**[Try the interactive demo](https://pedrossdemelo.github.io/pr-walkthrough-vscode/)** (the picture shows the demo page, not VS Code)
 
 - Click a pseudo line and its real lines light up, or the other way round.
 - Move between pieces from the links at the top, the Explorer panel or the status bar.
@@ -23,6 +29,7 @@ in VS Code.
 npm install
 npm run typecheck
 npm run package                  # builds pr-walkthrough.vsix
+npm run build:demo               # builds the demo page in dist/site
 npm test -- <walkthrough dir>    # macOS: runs in a separate VS Code window
 ```
 

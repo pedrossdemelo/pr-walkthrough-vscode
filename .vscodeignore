@@ -1,8 +1,13 @@
 *.vsix
 src/**
 test/**
+demo/**
+media/icon.svg
+media/preview.png
+.github/**
 dist/suite.js
 dist/runner.js
+dist/site/**
 node_modules/**
 package-lock.json
 tsconfig.json
