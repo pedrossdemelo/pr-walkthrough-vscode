@@ -1,11 +1,15 @@
 ---
 name: pr-walkthrough
-description: Guided walkthrough of a PR or branch inside VS Code - real diff on the left, one short pseudo-Python file per piece on the right, lines linked both ways, one learning question per piece. Use when the user wants to understand, learn or be walked through a PR, branch or diff step by step ("guided read", "walk me through", "pieces", "the walkthrough").
+description: Guided walkthrough of a PR or branch inside VS Code or Zed - the real diff next to one short pseudo-Python file per piece, lines linked to the real code, one learning question per piece. Use when the user wants to understand, learn or be walked through a PR, branch or diff step by step ("guided read", "walk me through", "pieces", "the walkthrough").
 ---
 
 # PR walkthrough
 
-What the user gets, all inside VS Code:
+Works in VS Code and in Zed. Ask nothing about it: use the editor whose terminal or panel you
+run in, else the one the user names, else VS Code. For Zed, read "In Zed" below: the steps are
+the same, what the user sees and presses is not.
+
+What the user gets in VS Code:
 - Left column: the real diff (PR base ⟷ working file). Right column: `NN-slug.pwpy`,
   pseudo-Python for one piece, headed by WHY and ending with one ❓.
 - Clicking a pseudo line highlights its real lines on the left (switching file if the
@@ -19,11 +23,12 @@ What the user gets, all inside VS Code:
   (`claude-vscode.insertAtMention`; `claude-code.insertAtMentioned` / ⌘⌥K only in terminal mode); any selection also reaches Claude as IDE context.
 
 Pieces:
-- `scripts/build.py <dir> [--show-refs] [--open N]`: builds the piece files, `base/`, the start page and `walkthrough.json` from `config.json` and `src/`. See its docstring for the formats.
+- `scripts/build.py <dir> [--show-refs] [--open N] [--editor vscode|zed]`: builds the piece files, `base/`, the start page and `walkthrough.json` from `config.json` and `src/`. See its docstring for the formats.
 - `scripts/start_page.py`: writes the start page from `start` in `config.json`. Its docstring has the format. It works out the tree, the sizes, NEW/DELETED and which pieces cover a file.
 - `scripts/fetch_comments.py <dir> <owner/repo> <PR>...`: optional, for a PR that already has review comments (see "Review comments mode"). Writes `comments.json`.
 - `scripts/install_extension.sh`: installs the VS Code extension `pedrossdemelo.pr-walkthrough`, or updates it when it is older than this skill needs.
-- The extension's source is at https://github.com/pedrossdemelo/pr-walkthrough-vscode.
+- `scripts/install_zed_extension.sh`: the same for Zed.
+- The extension's source is at https://github.com/pedrossdemelo/pr-walkthrough-vscode, for Zed at https://github.com/pedrossdemelo/pr-walkthrough-zed.
 
 ## Steps
 
@@ -42,6 +47,26 @@ Pieces:
 8. **Test** (optional, only after changing the extension). In a clone of its repo, run `npm test -- <absolute dir>`, then check `<dir>/.test-results.json`. Warn the user first: it opens a separate blank VS Code window for about a minute.
 9. **Open** the start page with `python3 scripts/build.py <dir> --open 0`. It writes `~/.pr-walkthrough/request.json`, which the extension watches. Don't use `vscode://` links: VS Code asks "Allow extension to open this URI?". Verify with `<dir>/.state.json` (current piece, visible editors, lastHit) and `~/Library/Application Support/Code/logs/<session>/window1/exthost/output_logging_*/*PR Walkthrough.log`.
 10. **Teach.** First show the folder tree in chat too, and let the user ask about it. On "next", run `--open 1`, post that piece's ❓ in chat and stop there. Then move on with `--open N+1` and that piece's ❓: by yourself, in the same turn as the feedback, when every part of the answer was right (✅); otherwise on "next" (see "Moving on"). To map a selected pseudo line to real code, use the `refs` in `walkthrough.json` (keyed by 0-based line).
+
+## In Zed
+
+Zed has no side panels or custom highlighting for extensions, so the same links work through
+keys. Tell the user the ones they need, once, when you open the start page:
+
+- **Hover** a pseudo line (`g h` in Vim mode): the real lines, as a diff.
+- **Go to definition** (`g d`): jump to the real code, `ctrl-o` comes back. `ctrl-w g d` opens it
+  beside. With the real file open beside, moving through the pseudo lines underlines the real ones.
+- **Code actions** (`cmd-.`): next piece, previous piece, any piece. `cmd-t` searches pieces.
+- To ask about a block: select it, then `cmd->` adds it to the agent panel.
+
+What changes in the steps:
+
+- Step 3: the folder must be inside the repo the user has open in Zed. Elsewhere Zed asks to trust
+  it first, and until then nothing links. If the repo has no ignored scratch folder, use
+  `<repo>/pr-walkthrough-<slug>/` and add `pr-walkthrough-*/` to `.git/info/exclude`.
+- Step 7: run `scripts/install_zed_extension.sh`. No reload is needed.
+- Step 9: `--open N --editor zed`. There is no `.state.json`: check with the user what they see.
+- The start page's "click a file" means go to definition on its line.
 
 ## Who it's for
 

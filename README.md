@@ -5,7 +5,7 @@
 <p align="center">Understand a pull request one piece at a time.<br>
 The real diff is on the left, plain pseudo-code is on the right, and the two are linked line by line.</p>
 
-<p align="center"><b><a href="https://pedrossdemelo.github.io/pr-walkthrough-vscode/">Try it in your browser</a></b> · <a href="https://github.com/pedrossdemelo/pr-walkthrough-vscode/releases/latest">Download</a></p>
+<p align="center"><b><a href="https://pedrossdemelo.github.io/pr-walkthrough-vscode/">Try it in your browser</a></b> · <a href="https://marketplace.visualstudio.com/items?itemName=pedrossdemelo.pr-walkthrough">Install for VS Code</a> · <a href="https://github.com/pedrossdemelo/pr-walkthrough-zed">Zed version</a></p>
 
 ![Clicking lines of pseudo-code on the right highlights the matching real lines in the diff on the left](https://raw.githubusercontent.com/pedrossdemelo/pr-walkthrough-vscode/main/media/demo.gif)
 
@@ -19,7 +19,7 @@ The real diff is on the left, plain pseudo-code is on the right, and the two are
 
 ## Getting started
 
-1. **Install it.** Press **Install** on the Marketplace page. Or download the `.vsix` from the [latest release](https://github.com/pedrossdemelo/pr-walkthrough-vscode/releases/latest), then run **Extensions: Install from VSIX...** in VS Code.
+1. **Install it** from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=pedrossdemelo.pr-walkthrough). Or download the `.vsix` from the [latest release](https://github.com/pedrossdemelo/pr-walkthrough-vscode/releases/latest), then run **Extensions: Install from VSIX...** in VS Code.
 2. **Try it.** Run **PR Walkthrough: Open the example** from the Command Palette. It's a small made-up PR.
 3. **Make your own.** The extension shows walkthroughs, and a Claude Code skill writes them. In Claude Code:
 
@@ -28,7 +28,7 @@ The real diff is on the left, plain pseudo-code is on the right, and the two are
    /plugin install pr-walkthrough@pr-walkthrough
    ```
 
-   Then open a repo on a PR branch and ask: *walk me through this PR*. The skill needs git and Python 3.9 or later.
+   Then open a repo on a PR branch and ask: *walk me through this PR*. The skill needs git and Python 3.9 or later. It works with VS Code and with [Zed](https://github.com/pedrossdemelo/pr-walkthrough-zed).
 
 Not using Claude Code? Anything that writes the [format](#the-format) works. Open it with
 **PR Walkthrough: Load walkthrough.json…**.

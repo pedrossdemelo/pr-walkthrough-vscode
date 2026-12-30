@@ -1,6 +1,6 @@
-"""Build a PR walkthrough for the local `pr-walkthrough` VS Code extension.
+"""Build a PR walkthrough for the `pr-walkthrough` extension of VS Code or Zed.
 
-Usage: python3 build.py <walkthrough dir> [--show-refs] [--open N]
+Usage: python3 build.py <walkthrough dir> [--show-refs] [--open N] [--editor vscode|zed]
 
 Inputs in <walkthrough dir>:
 - config.json: {repo, base, branch, title, big_picture?, files: {key: {path, label}},
@@ -28,14 +28,17 @@ no Python tooling), so Pyrefly and Ruff don't flag pseudo code or base copies.
 Every ref is checked against the real file, and a `def`/`class` pseudo line must
 name something inside its range; any error stops the build. --show-refs prints
 each pseudo line next to the real lines it points to, for a read-through.
---open N asks the running extension to open piece N (no vscode:// dialog).
+--open N opens piece N: in VS Code by asking the running extension (no vscode:// dialog), in
+Zed with its `zed` command. Without --editor, a Zed terminal means Zed, anything else VS Code.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import textwrap
@@ -49,6 +52,7 @@ CODE_LINES = 8  # a comment shows at most this much of the code it is about
 NAMED = re.compile(r"^\s*(?:def|class)\s+(\w+)")
 BAR = "═" * 76
 REQUEST_FILE = pathlib.Path.home() / ".pr-walkthrough" / "request.json"
+ZED_ON_MAC = "/Applications/Zed.app/Contents/MacOS/cli"
 
 
 def git(repo: pathlib.Path, *args: str) -> str:
@@ -262,6 +266,22 @@ def show_refs(wdir: pathlib.Path, manifest: dict, sources_by_path: dict[str, lis
             print(f"{lines[int(i)].strip()[:58]:58} │ {tag}{r['first']}-{r['last']}: {body}")
 
 
+def chosen_editor() -> str:
+    if "--editor" in sys.argv:
+        editor = sys.argv[sys.argv.index("--editor") + 1]
+        if editor not in ("vscode", "zed"):
+            sys.exit(f"--editor is vscode or zed, not {editor!r}")
+        return editor
+    return "zed" if os.environ.get("TERM_PROGRAM") == "zed" or os.environ.get("ZED_TERM") else "vscode"
+
+
+def open_in_zed(wdir: pathlib.Path, piece: dict) -> None:
+    zed = shutil.which("zed") or shutil.which("zeditor") or (ZED_ON_MAC if os.path.exists(ZED_ON_MAC) else None)
+    if not zed:
+        sys.exit("Zed's `zed` command was not found. In Zed, run `cli: install cli binary`.")
+    subprocess.run([zed, "--existing", wdir / piece["file"]], check=True)
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -343,6 +363,10 @@ def main() -> None:
         show_refs(wdir, manifest, {f["path"]: sources[key] for key, f in files.items()})
     if "--open" in sys.argv:
         piece = int(sys.argv[sys.argv.index("--open") + 1])
+        if chosen_editor() == "zed":
+            open_in_zed(wdir, next(p for p in manifest["pieces"] if p["n"] == piece))
+            print(f"opened piece {piece} in Zed")
+            return
         REQUEST_FILE.parent.mkdir(exist_ok=True)
         REQUEST_FILE.write_text(json.dumps({
             "manifest": str(wdir / "walkthrough.json"), "piece": piece, "id": str(time.time()),

@@ -1,7 +1,7 @@
 {
   "name": "pr-walkthrough",
-  "version": "0.5.0",
-  "description": "Guided walkthrough of a PR or branch inside VS Code: the real diff on the left, short pseudo-Python pieces on the right, and one learning question per piece.",
+  "version": "0.6.0",
+  "description": "Guided walkthrough of a PR or branch inside VS Code or Zed: the real diff next to short pseudo-Python pieces, and one learning question per piece.",
   "author": {
     "name": "Pedro Sousa"
   },
