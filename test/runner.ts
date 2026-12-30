@@ -1,17 +1,16 @@
-// Runs test/suite.js inside a separate, isolated VS Code instance (own
+// Runs test/suite.ts inside a separate, isolated VS Code instance (own
 // user-data and extensions dirs), so the everyday VS Code window is untouched.
-// Same launch as @vscode/test-electron, without the dependency (npm install
-// may be blocked). Usage: node test/runner.js <walkthrough dir>
+// Usage: npm test -- <walkthrough dir>  (builds the extension and the suite first)
 // Results: <walkthrough dir>/.test-results.json
-const { spawn } = require('child_process');
-const fs = require('fs');
-const os = require('os');
-const path = require('path');
+import { spawn } from 'node:child_process';
+import * as fs from 'node:fs';
+import * as os from 'node:os';
+import * as path from 'node:path';
 
 const CODE = '/Applications/Visual Studio Code.app/Contents/MacOS/Code';
 const extension = path.resolve(__dirname, '..');
 if (!process.argv[2]) {
-  console.error('usage: node test/runner.js <walkthrough dir>');
+  console.error('usage: npm test -- <walkthrough dir>');
   process.exit(2);
 }
 const dir = path.resolve(process.argv[2]);
@@ -23,7 +22,7 @@ const child = spawn(
   [
     dir,
     `--extensionDevelopmentPath=${extension}`,
-    `--extensionTestsPath=${path.join(__dirname, 'suite.js')}`,
+    `--extensionTestsPath=${path.join(extension, 'dist', 'suite.js')}`,
     `--user-data-dir=${path.join(sandbox, 'user-data')}`,
     `--extensions-dir=${path.join(sandbox, 'extensions')}`,
     '--disable-extensions',

@@ -1,4 +1,9 @@
 *.vsix
+src/**
 test/**
+dist/suite.js
+dist/runner.js
 node_modules/**
 package-lock.json
+tsconfig.json
+.gitignore

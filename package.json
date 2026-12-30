@@ -3,19 +3,24 @@
   "displayName": "PR Walkthrough (local)",
   "description": "Guided PR tour: real diff on the left, pseudo-Python on the right, linked line by line.",
   "publisher": "pedro-local",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "UNLICENSED",
   "private": true,
   "engines": {
     "vscode": "^1.90.0"
   },
-  "main": "./extension.js",
+  "main": "./dist/extension.js",
   "activationEvents": [
     "onStartupFinished",
     "onUri"
   ],
   "scripts": {
-    "test": "node test/runner.js"
+    "typecheck": "tsc",
+    "build": "npx --yes esbuild@0.25 src/extension.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --outdir=dist --log-level=warning",
+    "build:test": "npx --yes esbuild@0.25 src/extension.ts test/suite.ts test/runner.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --outdir=dist --log-level=warning --entry-names=[name]",
+    "test": "npm run build:test --silent && node dist/runner.js",
+    "vscode:prepublish": "npm run build",
+    "package": "npx --yes @vscode/vsce package --skip-license -o pr-walkthrough.vsix"
   },
   "contributes": {
     "commands": [
@@ -91,5 +96,15 @@
         "path": "./syntaxes/pseudo-python.tmLanguage.json"
       }
     ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pedrossdemelo/pr-walkthrough-vscode.git"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
   }
 }
