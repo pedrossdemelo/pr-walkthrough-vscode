@@ -53,6 +53,10 @@ NAMED = re.compile(r"^\s*(?:def|class)\s+(\w+)")
 BAR = "═" * 76
 REQUEST_FILE = pathlib.Path.home() / ".pr-walkthrough" / "request.json"
 ZED_ON_MAC = "/Applications/Zed.app/Contents/MacOS/cli"
+# https://github.com/pedrossdemelo/walkabout: Zed with walkthroughs built in.
+WALKABOUT = [
+    f"{apps}/Walkabout.app/Contents/MacOS/cli" for apps in ("/Applications", os.path.expanduser("~/Applications"))
+]
 
 
 def git(repo: pathlib.Path, *args: str) -> str:
@@ -276,10 +280,23 @@ def chosen_editor() -> str:
 
 
 def open_in_zed(wdir: pathlib.Path, piece: dict) -> None:
+    # Zed gives this environment to the agents it starts, and a Claude there must not take itself for
+    # a part of the session that runs this script.
+    env = {name: value for name, value in os.environ.items() if not name.startswith(("CLAUDE", "ANTHROPIC_"))}
+    built_in = next((path for path in WALKABOUT if os.path.exists(path)), None)
+    if built_in:
+        repo = wdir / json.loads((wdir / "walkthrough.json").read_text())["repoRoot"]
+        app = built_in[: -len("cli")] + "zed"
+        if subprocess.run(["pgrep", "-f", app], stdout=subprocess.DEVNULL).returncode != 0:
+            # A file that arrives while Zed restores its last window gets lost, so first only the repo.
+            subprocess.run([built_in, repo], check=True, env=env)
+            time.sleep(3)
+        subprocess.run([built_in, repo, wdir / piece["file"]], check=True, env=env)
+        return
     zed = shutil.which("zed") or shutil.which("zeditor") or (ZED_ON_MAC if os.path.exists(ZED_ON_MAC) else None)
     if not zed:
         sys.exit("Zed's `zed` command was not found. In Zed, run `cli: install cli binary`.")
-    subprocess.run([zed, "--existing", wdir / piece["file"]], check=True)
+    subprocess.run([zed, "--existing", wdir / piece["file"]], check=True, env=env)
 
 
 def main() -> None:
