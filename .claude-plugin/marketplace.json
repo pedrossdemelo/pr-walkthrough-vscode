@@ -1,0 +1,16 @@
+{
+  "name": "pr-walkthrough",
+  "owner": {
+    "name": "Pedro Sousa"
+  },
+  "metadata": {
+    "description": "Guided pull request walkthroughs for VS Code and Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "pr-walkthrough",
+      "source": "./plugin",
+      "description": "Writes a guided walkthrough of a PR or branch and opens it in VS Code"
+    }
+  ]
+}

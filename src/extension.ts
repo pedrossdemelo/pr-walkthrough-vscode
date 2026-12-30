@@ -96,6 +96,7 @@ function log(message: string): void {
 function load(manifestPath: string): void {
   const data = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as Manifest;
   const dir = path.dirname(manifestPath);
+  data.repoRoot = path.resolve(dir, data.repoRoot); // the example uses a relative one
   realCache.clear();
   const pieceByReal = new Map<string, Piece>();
   for (const p of data.pieces) pieceByReal.set(realpath(path.join(dir, p.file)), p);
@@ -107,7 +108,10 @@ function load(manifestPath: string): void {
   for (const [repoPath, info] of Object.entries(data.files)) baseByReal.set(realpath(path.join(dir, info.base)), repoPath);
   const previousPath = wt && wt.path;
   wt = { path: manifestPath, dir, data, pieceByReal, fileByReal, baseByReal, baseReal: realpath(path.join(dir, 'base')) };
-  const currentN = current ? current.n : context.globalState.get<number>(KEY_CURRENT);
+  // Another walkthrough starts from the beginning, with nothing read yet.
+  const isAnother = context.globalState.get<string>(KEY_MANIFEST) !== manifestPath;
+  if (isAnother) context.globalState.update(KEY_VISITED, []);
+  const currentN = isAnother ? undefined : (current?.n ?? context.globalState.get<number>(KEY_CURRENT));
   current = data.pieces.find((p) => p.n === currentN) || null;
   context.globalState.update(KEY_MANIFEST, manifestPath);
   vscode.commands.executeCommand('setContext', 'prWalkthrough.loaded', true);
@@ -598,10 +602,22 @@ async function resume(): Promise<void> {
   const saved = context.globalState.get<string>(KEY_MANIFEST);
   if (!wt && saved && fs.existsSync(saved)) load(saved);
   if (!wt) {
-    vscode.commands.executeCommand('prWalkthrough.load');
+    const example = 'Open the example';
+    const choice = await vscode.window.showInformationMessage('No walkthrough is loaded yet.', example, 'Load walkthrough.json…');
+    if (choice === example) await openExample();
+    else if (choice) await vscode.commands.executeCommand('prWalkthrough.load');
     return;
   }
   await openPiece(current ? current.n : 0);
+}
+
+// Opened from a copy, so nothing is ever written in the extension's own folder.
+async function openExample(): Promise<void> {
+  const target = path.join(context.globalStorageUri.fsPath, 'pr-walkthrough-example');
+  fs.mkdirSync(target, { recursive: true });
+  fs.cpSync(context.asAbsolutePath('example'), target, { recursive: true, force: true });
+  load(path.join(target, 'walkthrough.json'));
+  await openPiece(0);
 }
 
 // ── activation ────────────────────────────────────────────────────────────
@@ -646,6 +662,7 @@ export function activate(ctx: vscode.ExtensionContext) {
     vscode.commands.registerCommand('prWalkthrough.pick', pick),
     vscode.commands.registerCommand('prWalkthrough.ask', ask),
     vscode.commands.registerCommand('prWalkthrough.resume', resume),
+    vscode.commands.registerCommand('prWalkthrough.example', openExample),
     vscode.commands.registerCommand('prWalkthrough.load', async () => {
       const picked = await vscode.window.showOpenDialog({ filters: { Walkthrough: ['json'] }, canSelectMany: false });
       if (picked) load(picked[0].fsPath);

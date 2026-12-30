@@ -33,7 +33,7 @@
     "url": "https://github.com/pedrossdemelo/pr-walkthrough-vscode/issues"
   },
   "publisher": "pedrossdemelo",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "license": "MIT",
   "private": true,
   "engines": {
@@ -83,6 +83,12 @@
         "command": "prWalkthrough.load",
         "title": "Load walkthrough.json…",
         "category": "PR Walkthrough"
+      },
+      {
+        "command": "prWalkthrough.example",
+        "title": "Open the example",
+        "category": "PR Walkthrough",
+        "icon": "$(book)"
       }
     ],
     "views": {

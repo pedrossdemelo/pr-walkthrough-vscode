@@ -40,6 +40,7 @@ export interface FileInfo {
 
 export interface Manifest {
   title: string;
+  /** Absolute, or relative to walkthrough.json. */
   repoRoot: string;
   files: Record<string, FileInfo>;
   pieces: Piece[];

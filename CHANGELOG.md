@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- New command, **Open the example**: a small made-up PR to try straight after installing.
+- The Claude Code skill that writes walkthroughs is now public, in `plugin/`.
+- Opening another walkthrough starts at its first page, with nothing marked as read.
+
 ## 0.4.0
 
 - MIT license.

@@ -196,6 +196,18 @@ export async function run(): Promise<void> {
   await sleep(3500);
   check('request file: opens the requested piece', api.state().current === lastN, api.state());
 
+  // The built-in example: opens on its start page, and its links work with a relative repoRoot.
+  await vscode.commands.executeCommand('prWalkthrough.example');
+  await sleep(700);
+  const shown = vscode.window.visibleTextEditors.map((e) => e.document.uri.fsPath);
+  check('example: opens on its start page', api.state().current === 0 && shown.some((f) => f.endsWith('pr-walkthrough-example/00-start-here.pwpy')), shown);
+  await api.openPiece(2);
+  await sleep(500);
+  await api.simulateClick('right', 9);
+  await sleep(300);
+  const exampleHit = lastHit();
+  check('example: a pseudo line lights its real lines', exampleHit?.file === 'shop/price.py' && exampleHit.lines[0][0] === 11, exampleHit);
+
   fs.writeFileSync(path.join(DIR, '.test-results.json'), JSON.stringify(results, null, 1));
   const failed = results.filter((r) => !r.ok);
   console.log(`${results.length - failed.length}/${results.length} checks passed`);

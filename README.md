@@ -20,13 +20,24 @@ The real diff is on the left, plain pseudo-code is on the right, and the two are
 ## Getting started
 
 1. **Install it.** Press **Install** on the Marketplace page. Or download the `.vsix` from the [latest release](https://github.com/pedrossdemelo/pr-walkthrough-vscode/releases/latest), then run **Extensions: Install from VSIX...** in VS Code.
-2. **Get a walkthrough.** The extension shows walkthroughs, it doesn't write them. A script or an AI assistant makes a folder with a `walkthrough.json` and one `.pwpy` file per piece.
-3. **Open it.** Run **PR Walkthrough: Load walkthrough.json...**, then **PR Walkthrough: Start / resume**.
+2. **Try it.** Run **PR Walkthrough: Open the example** from the Command Palette. It's a small made-up PR.
+3. **Make your own.** The extension shows walkthroughs, and a Claude Code skill writes them. In Claude Code:
+
+   ```text
+   /plugin marketplace add pedrossdemelo/pr-walkthrough-vscode
+   /plugin install pr-walkthrough@pr-walkthrough
+   ```
+
+   Then open a repo on a PR branch and ask: *walk me through this PR*. The skill needs git and Python 3.9 or later.
+
+Not using Claude Code? Anything that writes the [format](#the-format) works. Open it with
+**PR Walkthrough: Load walkthrough.json…**.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
+| `PR Walkthrough: Open the example` | Opens a small made-up PR to try |
 | `PR Walkthrough: Start / resume` | Opens the walkthrough where you left it |
 | `PR Walkthrough: Next piece` / `Previous piece` | Moves one piece |
 | `PR Walkthrough: Go to piece…` | Lists every piece, with the ones you've read |
