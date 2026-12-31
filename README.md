@@ -28,7 +28,7 @@ The real diff is on the left, plain pseudo-code is on the right, and the two are
    /plugin install pr-walkthrough@pr-walkthrough
    ```
 
-   Then open a repo on a PR branch and ask: *walk me through this PR*. The skill needs git and Python 3.9 or later. It works with VS Code, with [Walkabout](https://github.com/pedrossdemelo/walkabout) (Zed with walkthroughs built in), and with [plain Zed](https://github.com/pedrossdemelo/pr-walkthrough-zed), which can show less.
+   Then open a repo on a PR branch and ask: *walk me through this PR*. The skill needs git and Python 3.9 or later. It works with VS Code, with [Zed with walkthroughs built in](https://github.com/pedrossdemelo/zed), and with [the official Zed](https://github.com/pedrossdemelo/pr-walkthrough-zed), which can show less.
 
 Not using Claude Code? Anything that writes the [format](#the-format) works. Open it with
 **PR Walkthrough: Load walkthrough.json…**.

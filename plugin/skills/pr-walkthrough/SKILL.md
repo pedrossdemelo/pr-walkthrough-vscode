@@ -6,7 +6,7 @@ description: Guided walkthrough of a PR or branch inside VS Code or Zed - the re
 # PR walkthrough
 
 Works in VS Code and in Zed. Ask nothing about it: use the editor whose terminal or panel you
-run in, else the one the user names, else VS Code. For Zed, read "In Zed" below: the steps are
+run in, else the one the user names, else VS Code. For Zed, read the two parts about it below: the steps are
 the same, what the user sees and presses is not.
 
 What the user gets in VS Code:
@@ -48,16 +48,15 @@ Pieces:
 9. **Open** the start page with `python3 scripts/build.py <dir> --open 0`. It writes `~/.pr-walkthrough/request.json`, which the extension watches. Don't use `vscode://` links: VS Code asks "Allow extension to open this URI?". Verify with `<dir>/.state.json` (current piece, visible editors, lastHit) and `~/Library/Application Support/Code/logs/<session>/window1/exthost/output_logging_*/*PR Walkthrough.log`.
 10. **Teach.** First show the folder tree in chat too, and let the user ask about it. On "next", run `--open 1`, post that piece's ❓ in chat and stop there. Then move on with `--open N+1` and that piece's ❓: by yourself, in the same turn as the feedback, when every part of the answer was right (✅); otherwise on "next" (see "Moving on"). To map a selected pseudo line to real code, use the `refs` in `walkthrough.json` (keyed by 0-based line).
 
-## In Walkabout
+## In Zed with walkthroughs built in
 
-[Walkabout](https://github.com/pedrossdemelo/walkabout) is Zed with walkthroughs built in; it follows
-Zed's releases and updates itself. When it is installed, `--editor zed` opens it, and it works like
-VS Code: the real diff on the left, the piece on the right, lit lines both ways, links above the text
-(previous, next, all pieces), `.state.json`. So follow the VS Code steps, skip step 7, and skip "In Zed"
-below, which is about the normal Zed. "Ask about this block" sends the block to Zed's agent panel. It
-never shares a window with the normal Zed.
+[This build of Zed](https://github.com/pedrossdemelo/zed) has walkthroughs patched in, follows Zed's
+releases and updates itself. It is there when `Zed.app/Contents/Resources/pr-walkthrough.txt` exists. Then
+`--editor zed` works like VS Code: the real diff on the left, the piece on the right, lit lines both ways,
+links above the text (previous, next, all pieces), `.state.json`. So follow the VS Code steps, skip step 7,
+and skip "In the official Zed" below. "Ask about this block" sends the block to Zed's agent panel.
 
-## In Zed
+## In the official Zed
 
 Zed has no side panels or custom highlighting for extensions, so the same links work through
 keys. Tell the user the ones they need, once, when you open the start page:
